@@ -1,11 +1,22 @@
 import ListGroup from "./components/ListGroup.tsx";
 import SongDetails from "./components/SongDetails.tsx";
 import Home from "./pages/Home.tsx";
+import { Routes, Route } from "react-router-dom";
+import Genres from "./pages/Genres.tsx";
+import Artist from "./pages/Artist.tsx";
+import NavBar from "./components/NavBar.tsx";
 
 function App() {
   return (
     <>
-      <Home />
+      <NavBar />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/genres" element={<Genres />} />
+          <Route path="/artist" element={<Artist />} />
+        </Routes>
+      </main>
     </>
   );
 }

@@ -28,9 +28,12 @@ function Genres() {
       </div>
 
       <div className="genre-elements">
-        genres.map((genre) => genre.name.toLowerCase().includes(searchQuery.toLowerCase()) && (
-          <GenreElement genre = {genre} key={genres.id} />
-        ))
+        {genres.map(
+          (genre) =>
+            genre.toLowerCase().includes(searchQuery.toLowerCase()) && (
+              <GenreElement genre={genre} key={genre} />
+            ),
+        )}
       </div>
     </>
   );
