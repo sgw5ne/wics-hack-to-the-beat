@@ -1,8 +1,18 @@
 import ListGroup from "./components/ListGroup.tsx";
 import SongDetails from "./components/SongDetails.tsx";
+import Home from "./pages/Home.tsx";
+
+function App() {
+  return (
+    <>
+      <Home />
+    </>
+  );
+}
 
 // this implementation is entirely for testing purposes atm
-function App() {
+
+/* function App() {
   let items = [
     "Usseewa",
     "Show",
@@ -34,6 +44,6 @@ function App() {
       />
     </div>
   );
-}
+} */
 
 export default App;
