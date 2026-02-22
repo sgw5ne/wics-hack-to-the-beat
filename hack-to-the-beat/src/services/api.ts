@@ -95,6 +95,36 @@ export async function getSpotifyToken(): Promise<SpotifyTokenResponse> {
   return tokenData;
 }
 
+export async function getTracksByArtistNameSearch(
+  artistName: string,
+  limit = 10
+): Promise<SpotifyTrack[]> {
+  const tokenData = await getSpotifyToken();
+
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10); // current /search cap in your app behavior
+  const q = `artist:${artistName.trim()}`;
+
+  const params = new URLSearchParams({
+    q,
+    type: "track",
+    limit: String(safeLimit),
+  });
+
+  const response = await fetch(`https://api.spotify.com/v1/search?${params}`, {
+    headers: {
+      Authorization: `Bearer ${tokenData.access_token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(`Track search error: ${JSON.stringify(data)}`);
+  }
+
+  return data.tracks?.items ?? [];
+}
+
 export async function getArtistIdByName(
   accessToken: string,
   artistName: string

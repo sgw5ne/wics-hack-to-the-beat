@@ -40,7 +40,7 @@ function GenreArtists() {
             key={artist.id}
             className="genre-bubble"
             onClick={() =>
-              navigate(`/artists/${encodeURIComponent(artist.name)}`)
+              navigate(`/artist/${encodeURIComponent(artist.name)}`)
             }
           >
             {artist.name}
