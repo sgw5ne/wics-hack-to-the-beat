@@ -1,7 +1,4 @@
-// src/services/api.js
-// NOTE: Do NOT use this file directly in a frontend bundle if it contains CLIENT_SECRET.
-// Put this on a backend/server in production.
-
+ // note: hide api info eventually
 const CLIENT_ID = '11103a82b56e4ef0a5befeeaa176528e'; 
 const CLIENT_SECRET = 'a2859f01084d4dd4b59f2214cc7c434d';
 
