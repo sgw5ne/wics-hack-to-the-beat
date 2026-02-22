@@ -26,10 +26,17 @@ async function getToken() {
 }
 
 async function getTrackInfo(access_token) {
-  const response = await fetch("https://api.spotify.com/v1/tracks/4cOdK2wGLETKBW3PvgPWqT", {
+  const response = await fetch("https://api.spotify.com/v1/tracks/4TNbxDamkMwEEr2rfX0Z1u", {
     method: 'GET',
     headers: { 'Authorization': 'Bearer ' + access_token },
   });
+
+  const track = await response.json();
+
+  console.log("Track:", track.name);
+  console.log("Genre", track.album.genres);
+  console.log("Album cover images:", track.album.images);
+  console.log("Largest cover URL:", track.album.images?.[0]?.url);
 
   return await response.json();
 }

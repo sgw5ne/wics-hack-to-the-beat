@@ -1,8 +1,15 @@
 import ListGroup from "./components/ListGroup.tsx";
 import SongDetails from "./components/SongDetails.tsx";
 
+// this implementation is entirely for testing purposes atm
 function App() {
-  let items = ["Song 1", "Song 2", "Song 3", "Song 4", "Song 5"];
+  let items = [
+    "Usseewa",
+    "Show",
+    "Take Me to the Beach (feat. Ado)",
+    "Aishite Aishite Aishite",
+    "Backlight",
+  ];
 
   const handleSelectItem = (item: string) => {
     console.log(item);
@@ -12,7 +19,7 @@ function App() {
     <div>
       <ListGroup
         items={items}
-        heading="Artist"
+        heading="[Ado]"
         onSelectItem={handleSelectItem}
       />
       <SongDetails
@@ -22,6 +29,7 @@ function App() {
           tempo: "188 BPM",
           key: "F",
           release_date: "2024-10-13",
+          url: "https://i.scdn.co/image/ab67616d0000b273283a117f2bc39bc4122692c0",
         }}
       />
     </div>

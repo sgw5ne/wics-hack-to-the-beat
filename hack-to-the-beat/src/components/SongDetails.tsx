@@ -4,7 +4,6 @@ type Song = {
   tempo: string;
   key: string;
   release_date: string;
-  genre: string | string[];
   url: string;
 };
 
@@ -28,7 +27,6 @@ function SongDetail({ song }: SongDetailProps) {
         <p>Tempo: {song.tempo}</p>
         <p>Key: {song.key}</p>
         <p>Release Date: {song.release_date}</p>
-        <p>Genre(s): {song.genre}</p>
       </div>
     </>
   );
