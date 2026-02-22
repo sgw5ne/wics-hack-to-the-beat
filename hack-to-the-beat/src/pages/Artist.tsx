@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ListGroup from "../components/ListGroup";
 import { getTopTracksByArtistName } from "../services/api";
-import SongDetail from "../components/SongDetail";
+import SongDetail from "../components/SongDetails.tsx";
 
 function Artist() {
   return (
