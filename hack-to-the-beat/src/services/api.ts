@@ -1,3 +1,4 @@
+// used ChatGPT to help translate js to ts since my tutorial was in JavaScript...
 const CLIENT_ID = '11103a82b56e4ef0a5befeeaa176528e'; 
 const CLIENT_SECRET = 'a2859f01084d4dd4b59f2214cc7c434d';
 
@@ -52,14 +53,13 @@ interface SpotifyErrorResponse {
 }
 
 let cachedToken: string | null = null;
-let tokenExpiresAt = 0; // ms timestamp
+let tokenExpiresAt = 0;
 
 export async function getSpotifyToken(): Promise<SpotifyTokenResponse> {
   if (!CLIENT_ID || !CLIENT_SECRET) {
     throw new Error("Missing Spotify CLIENT_ID or CLIENT_SECRET");
   }
 
-  // Reuse token if still valid (10s safety buffer)
   const now = Date.now();
   if (cachedToken && now < tokenExpiresAt - 10_000) {
     return {
@@ -101,7 +101,7 @@ export async function getTracksByArtistNameSearch(
 ): Promise<SpotifyTrack[]> {
   const tokenData = await getSpotifyToken();
 
-  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10); // current /search cap in your app behavior
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10);
   const q = `artist:${artistName.trim()}`;
 
   const params = new URLSearchParams({
@@ -190,7 +190,6 @@ export async function getArtistTopTracks(
   return (data as SpotifyTopTracksResponse).tracks ?? [];
 }
 
-/** Convenience helper: artist name -> top tracks */
 export async function getTopTracksByArtistName(
   artistName: string,
   market = "US"
@@ -210,7 +209,7 @@ export async function getArtistsByGenre(
 ): Promise<SpotifyArtist[]> {
   const tokenData = await getSpotifyToken();
 
-  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10); // /search max 10 now
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10);
   const safeOffset = Math.max(Math.floor(offset), 0);
   const q = `genre:${genre.trim().toLowerCase()}`;
 
