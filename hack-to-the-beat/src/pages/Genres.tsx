@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../css/Genres.css";
 
 function Genres() {
-  let genres = ["jpop", "rock", "hip-hop", "electronic", "classical"]; // genres list for testing
+  let genres = ["j-pop", "rock", "hip-hop", "electronic", "classical"]; // genres list for testing
   const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = useState("");

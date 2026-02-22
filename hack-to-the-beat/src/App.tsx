@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Genres from "./pages/Genres.tsx";
 import Artist from "./pages/Artist.tsx";
 import NavBar from "./components/NavBar.tsx";
+import GenreArtists from "./pages/GenreArtists.tsx";
 
 function App() {
   return (
@@ -12,7 +13,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/genres" element={<Genres />} />
-          <Route path="/artist" element={<Artist />} />
+          <Route path="/genres/:genre" element={<GenreArtists />} />
+          <Route path="/artist/:artistName" element={<Artist />} />
         </Routes>
       </main>
     </>

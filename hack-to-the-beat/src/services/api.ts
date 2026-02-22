@@ -172,3 +172,31 @@ export async function getTopTracksByArtistName(
 
   return getArtistTopTracks(tokenData.access_token, artistId, market);
 }
+
+export async function getArtistsByGenre(
+  genre: string,
+  limit = 10,
+  offset = 0
+): Promise<SpotifyArtist[]> {
+  const tokenData = await getSpotifyToken();
+
+  const safeLimit = Math.min(Math.max(Math.floor(limit), 1), 10); // /search max 10 now
+  const safeOffset = Math.max(Math.floor(offset), 0);
+  const q = `genre:${genre.trim().toLowerCase()}`;
+
+  const params = new URLSearchParams({
+    q,
+    type: "artist",
+    limit: String(safeLimit),
+    offset: String(safeOffset),
+  });
+
+  const response = await fetch(`https://api.spotify.com/v1/search?${params}`, {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` },
+  });
+
+  const data = await response.json();
+  if (!response.ok) throw new Error(JSON.stringify(data));
+
+  return data.artists?.items ?? [];
+}
