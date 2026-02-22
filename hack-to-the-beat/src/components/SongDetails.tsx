@@ -1,4 +1,18 @@
-function SongDetail({ song }) {
+type Song = {
+  title: string;
+  length: string;
+  tempo: string;
+  key: string;
+  release_date: string;
+  genre: string | string[];
+  url: string;
+};
+
+interface SongDetailProps {
+  song: Song | null;
+}
+
+function SongDetail({ song }: SongDetailProps) {
   if (!song) {
     return <div className="song-details">Select an item to view details.</div>;
   }
