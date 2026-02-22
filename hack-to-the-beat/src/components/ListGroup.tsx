@@ -8,10 +8,10 @@ interface ListGroupProps {
   onSelectItem: (item: string) => void;
 }
 
-
 function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
   // Hook -- allows to tap into built in features in React
   const [selectedIndex, setSelectedIndex] = useState(-1); // this component can have data that can change over time
+  // const [songIsOpen, setSongIsOpen] = useState(false);
 
   return (
     <>
@@ -29,6 +29,10 @@ function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
             onClick={() => {
               setSelectedIndex(index);
               onSelectItem(item);
+              // setSongIsOpen(true);
+            }}
+            onMouseOver={() => {
+              // TODO: change color and cursor on hover (css)
             }}
           >
             {item}
