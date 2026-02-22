@@ -1,6 +1,6 @@
 // used ChatGPT to help translate js to ts since my tutorial was in JavaScript...
 const CLIENT_ID = '11103a82b56e4ef0a5befeeaa176528e'; 
-const CLIENT_SECRET = 'a2859f01084d4dd4b59f2214cc7c434d';
+const CLIENT_SECRET = '979437562af244f5a89a8ddbbcd7fa6b';
 
 export interface SpotifyTokenResponse {
   access_token: string;
