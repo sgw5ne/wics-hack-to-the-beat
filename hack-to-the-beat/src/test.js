@@ -34,6 +34,10 @@ async function getTrackInfo(access_token) {
   return await response.json();
 }
 
+async function getAdo(access_token) {
+  
+}
+
 getToken().then(response => {
   getTrackInfo(response.access_token).then(profile => {
     console.log(profile)
