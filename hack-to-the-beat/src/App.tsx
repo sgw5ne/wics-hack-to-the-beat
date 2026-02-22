@@ -1,5 +1,3 @@
-import ListGroup from "./components/ListGroup.tsx";
-import SongDetails from "./components/SongDetails.tsx";
 import Home from "./pages/Home.tsx";
 import { Routes, Route } from "react-router-dom";
 import Genres from "./pages/Genres.tsx";

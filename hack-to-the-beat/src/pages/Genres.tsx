@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useState, type SyntheticEvent } from "react";
 
 function Genres() {
-  let genres = ["jpop", "rock", "hip-hop", "electronic", "classical"];
+  // let genres = ["jpop", "rock", "hip-hop", "electronic", "classical"];
 
   const [searchQuery, setSearchQuery] = useState("");
 
-  const handleSearch = (e) => {
+  const handleSearch = (e: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     e.preventDefault();
-    alert({ searchQuery });
+    alert(searchQuery);
   };
 
   return (
@@ -25,15 +25,6 @@ function Genres() {
         <button type="submit" className="search-button">
           Search
         </button>
-      </div>
-
-      <div className="genre-elements">
-        {genres.map(
-          (genre) =>
-            genre.toLowerCase().includes(searchQuery.toLowerCase()) && (
-              <GenreElement genre={genre} key={genre} />
-            ),
-        )}
       </div>
     </>
   );
