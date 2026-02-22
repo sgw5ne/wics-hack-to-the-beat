@@ -12,6 +12,9 @@
   cursor: pointer;
   font-size: 14px;
   transition: transform 0.15s ease;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
 }
 
 .genre-bubble:hover {
